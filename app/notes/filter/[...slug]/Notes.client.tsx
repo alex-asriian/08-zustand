@@ -10,6 +10,7 @@ import Modal from '@/components/Modal/Modal'
 import NoteForm from '@/components/NoteForm/NoteForm'
 import { useDebouncedCallback } from 'use-debounce'
 import Pagination from '@/components/Pagination/Pagination'
+import Link from 'next/link'
 
 type Props = {
   tag: string
@@ -18,9 +19,7 @@ type Props = {
 export default function NotesClient({ tag }: Props) {
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
-  const [isModalOpen, setIsModalOpen] = useState(false)
 
-  // Преобразуем 'all' в пустую строку для API бекенда
   const category = tag === 'all' ? '' : tag
 
   const { data, isLoading, isError } = useQuery({
@@ -48,13 +47,9 @@ export default function NotesClient({ tag }: Props) {
             currentPage={page}
           />
         )}
-        <button
-          type="button"
-          className={css.button}
-          onClick={() => setIsModalOpen(true)}
-        >
+        <Link href="/notes/action/create" className={css.button}>
           Create note +
-        </button>
+        </Link>
       </header>
       <main>
         {isLoading && <p>Loading...</p>}
@@ -63,11 +58,6 @@ export default function NotesClient({ tag }: Props) {
           <NoteList items={notes} />
         )}
       </main>
-      {isModalOpen && (
-        <Modal onClose={() => setIsModalOpen(false)}>
-          <NoteForm onClose={() => setIsModalOpen(false)} />
-        </Modal>
-      )}
     </div>
   )
 }
